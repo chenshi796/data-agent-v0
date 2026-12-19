@@ -21,6 +21,7 @@
 - **预算**：AI API 月预算 ≤ 500 元；国内支付；本周只用 DeepSeek。
 - **已定技术栈**：Python + LangGraph。**不学 Spring AI Alibaba Graph，不走 Java 主线。**
 - **模型（2026-12-18 查官方文档）**：`base_url=https://api.deepseek.com`，模型 `deepseek-flash`。旧教程里的 `deepseek-chat` 已不是当前文档模型；调用失败先查官方文档，不照旧教程。
+- **思考模式**：DeepSeek 默认开启 thinking（effort high）。M0–M2 为了先学懂 loop，每次请求显式关闭：`extra_body={"thinking": {"type": "disabled"}}`。以后若启用 thinking 且带 `tools`，必须把完整 assistant 消息连同 `reasoning_content` 回传（见 DeepSeek 官方思考模式文档），否则可能 400；不要提前混进来。
 - **工具节奏**：每周新引入的包或框架 ≤ 3 个；能用标准库就先不用库。
 - **不在这场主线里**：微调、论文复现、自研 Agent 框架、Dify/Coze、向量数据库、复杂前端、Docker/K8s、Spring。除第 6 节“选做”外，不碰多 Agent 和长期记忆。
 

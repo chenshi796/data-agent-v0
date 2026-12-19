@@ -1,6 +1,6 @@
 # STATUS — DataPilot-Lite
 
-最后更新：2026-12-19 14:46（Asia/Shanghai）  
+最后更新：2026-12-19 15:29（Asia/Shanghai）  
 **只看这一页就知道下一步做什么。**
 
 ## 现在的位置
@@ -11,7 +11,7 @@
 
 ## 下一步（只做这个）
 
-1. 在项目根目录新建 `hello_llm.py`：读 `.env` → 用 `openai` SDK（`base_url` 用 DeepSeek）调用 `deepseek-flash` → 打印回答和 `usage`（prompt_tokens / completion_tokens）。
+1. 在项目根目录新建 `hello_llm.py`：读 `.env` → 用 `openai` SDK（`base_url` 用 DeepSeek）调用 `deepseek-flash` → 打印回答和 `usage`（prompt_tokens / completion_tokens）。**本次请求加 `extra_body={"thinking": {"type": "disabled"}}` 关闭思考模式**（M0–M2 都先这样；以后开启要处理 reasoning_content，见 PROJECT_PLAN）。
 2. 运行成功：`python hello_llm.py`，把输出和 usage 记到 `NOTES.md`。
 3. `git add hello_llm.py NOTES.md`（确认没有 `.env`）→ `git commit` → `git push`。
 4. 然后进入 **D2**：建 `demo.db` + `tools.py` + 3 个 pytest。
@@ -25,7 +25,9 @@
 - [x] `.env` 的 `DEEPSEEK_MODEL` 已改为 `deepseek-flash`（旧值 `deepseek-chat` 已修正）
 - [x] `.env.example`：`DEEPSEEK_API_KEY=your-deepseek-api-key`、base_url、`deepseek-flash`
 - [x] `PROJECT_PLAN.md`、`STATUS.md`、`AGENTS.md` 已创建
-- [x] 第一次 commit `da5cdc9` 已推送：`.env.example`、`.gitignore`、`AGENTS.md`、`PROJECT_PLAN.md`、`STATUS.md`（`git log --oneline -1`；`main...origin/main` 已同步）
+- [x] 第一次 commit `da5cdc9` 已推送：`.env.example`、`.gitignore`、`AGENTS.md`、`PROJECT_PLAN.md`、`STATUS.md`；随后 `2dc5dcb` 更新状态，`main...origin/main` 已同步
+- [x] 教练已用 `.env` 实测 DeepSeek 调用成功：`content: hello`、`model: deepseek-flash`、`usage: 8 / 1 / 9`（关闭 thinking；**这是接口验证，不代表 hello_llm.py 已创建**）
+- [x] 文档已补充：DeepSeek 默认开启思考模式，M0–M2 通过 `extra_body={"thinking": {"type": "disabled"}}` 关闭；带 tools 且开 thinking 时必须回传 reasoning_content
 
 ## 未完成 / 当前卡点
 
@@ -39,6 +41,7 @@
 - 只用 Python + LangGraph；Spring AI Alibaba 不学。
 - 2026-12-18 官方文档：base_url `https://api.deepseek.com`，模型 `deepseek-flash`（旧 `deepseek-chat` 不用）。
 - 模型调用：`openai` Python SDK 走 OpenAI 兼容接口 → 实际请求发给 DeepSeek，不是 OpenAI 模型。
+- 思考模式默认开启；M0–M2 请求显式加 `extra_body={"thinking": {"type": "disabled"}}` 关闭，先降低学习复杂度。
 - `.env` 必须保存在本地，但绝不进入 Git；模板放 `.env.example`。
 - 每周新包/框架 ≤ 3；第一周只有 `openai`、`python-dotenv`、`pytest`。
 

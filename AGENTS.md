@@ -37,6 +37,7 @@
 - 虚拟环境：`.venv`；终端提示符应有 `(.venv)`。Python 用 `.venv\Scripts\python.exe`。
 - 当前模型接口（2026-12-18 官方文档）：`DEEPSEEK_BASE_URL=https://api.deepseek.com`，`DEEPSEEK_MODEL=deepseek-flash`。用 `openai` SDK 的 OpenAI 兼容接口调用的是 DeepSeek，不是 OpenAI 模型。
 - 若模型名/接口报错：先查当前官方文档 https://api-docs.deepseek.com/ 的 Quick Start / Models & Pricing；不要沿用旧教程里的 `deepseek-chat`。
+- 思考模式默认开启。M0–M2 的调用显式关闭：请求里加 `extra_body={"thinking": {"type": "disabled"}}`。以后若要开启 thinking 且带 `tools`，所有历史 assistant 消息必须原样回传并带 `reasoning_content`，否则可能 400；这一点等 M3 再教，不提前混进来。
 - 密钥：`.env` 在本地；`.env.example` 可提交；`.env` 被 `.gitignore` 忽略。绝不 `git add` / `git commit` / `git push` `.env`。
 - 一旦怀疑密钥泄露：立即告诉用户去 DeepSeek 控制台吊销/重置，再清理 Git 历史，不能只删文件。
 
