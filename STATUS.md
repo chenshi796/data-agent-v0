@@ -1,18 +1,18 @@
 # STATUS — DataPilot-Lite
 
-最后更新：2026-12-19 15:29（Asia/Shanghai）  
+最后更新：2026-12-20 14:24（Asia/Shanghai）  
 **只看这一页就知道下一步做什么。**
 
 ## 现在的位置
 
 - 当前里程碑：**M0 · 裸 agent loop（W1）**
-- 当前任务：**D1 收尾** —— 写 `hello_llm.py` 调通 DeepSeek（首次 commit / push 已完成）
+- 当前任务：**D1 收尾** —— 写 `hello_llm.py` 调通 DeepSeek（首次 commit / push 已完成；待新建并运行）
 - 今天只做这一件事：完成第一次 DeepSeek 调用并保存输出
 
 ## 下一步（只做这个）
 
 1. 在项目根目录新建 `hello_llm.py`：读 `.env` → 用 `openai` SDK（`base_url` 用 DeepSeek）调用 `deepseek-flash` → 打印回答和 `usage`（prompt_tokens / completion_tokens）。**本次请求加 `extra_body={"thinking": {"type": "disabled"}}` 关闭思考模式**（M0–M2 都先这样；以后开启要处理 reasoning_content，见 PROJECT_PLAN）。
-2. 运行成功：`python hello_llm.py`，把输出和 usage 记到 `NOTES.md`。
+2. 运行成功：在项目根执行 `.\.venv\Scripts\python.exe hello_llm.py`，把输出和 usage 记到 `NOTES.md`。
 3. `git add hello_llm.py NOTES.md`（确认没有 `.env`）→ `git commit` → `git push`。
 4. 然后进入 **D2**：建 `demo.db` + `tools.py` + 3 个 pytest。
 
@@ -28,6 +28,7 @@
 - [x] 第一次 commit `da5cdc9` 已推送：`.env.example`、`.gitignore`、`AGENTS.md`、`PROJECT_PLAN.md`、`STATUS.md`；随后 `2dc5dcb` 更新状态，`main...origin/main` 已同步
 - [x] 教练已用 `.env` 实测 DeepSeek 调用成功：`content: hello`、`model: deepseek-flash`、`usage: 8 / 1 / 9`（关闭 thinking；**这是接口验证，不代表 hello_llm.py 已创建**）
 - [x] 文档已补充：DeepSeek 默认开启思考模式，M0–M2 通过 `extra_body={"thinking": {"type": "disabled"}}` 关闭；带 tools 且开 thinking 时必须回传 reasoning_content
+- [x] 2026-12-20 复核：`git status` 工作区干净，`main` 与 `origin/main` 同步，HEAD 为 `d3c7fda`；目录仍无 `hello_llm.py`、`NOTES.md`；`.env` 与 `.venv/` 均被 `.gitignore` 忽略；`.env` 中变量齐全、模型为 `deepseek-flash`；当前 Python 3.15.3，openai 3.73.0、python-dotenv 1.2.4、pytest 9.2.0
 
 ## 未完成 / 当前卡点
 
@@ -47,9 +48,9 @@
 
 ## 下一步的验收标准（D1 收尾）
 
-- `python hello_llm.py` 有正常回答，并能打印 usage 的 token 数。
+- 在项目根执行 `.\.venv\Scripts\python.exe hello_llm.py` 有正常回答，并能打印 usage 的 prompt_tokens / completion_tokens。
 - 输出中模型名是 DeepSeek 的 `deepseek-flash`（不是 `deepseek-chat`）。
-- 完成后 `git status --short` 不出现 `.env`；提交并推送后，`git log --oneline -3` 能看到这次 `hello_llm` 提交。
+- `NOTES.md` 记录本次问题、回答、模型名和 usage；完成后 `git status --short` 不出现 `.env`；提交并推送后，`git log --oneline -3` 能看到这次 `hello_llm` 提交且工作区干净。
 - 如果报错：记录 `python --version`、完整 traceback、已试方法，再发给教练。
 
 ## 下次对话怎么开始（复制即用）
