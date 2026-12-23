@@ -1,6 +1,6 @@
 # STATUS — DataPilot-Lite
 
-最后更新：2026-12-20 14:24（Asia/Shanghai）  
+最后更新：2026-12-23 15:35（Asia/Shanghai）  
 **只看这一页就知道下一步做什么。**
 
 ## 现在的位置
@@ -29,6 +29,7 @@
 - [x] 教练已用 `.env` 实测 DeepSeek 调用成功：`content: hello`、`model: deepseek-flash`、`usage: 8 / 1 / 9`（关闭 thinking；**这是接口验证，不代表 hello_llm.py 已创建**）
 - [x] 文档已补充：DeepSeek 默认开启思考模式，M0–M2 通过 `extra_body={"thinking": {"type": "disabled"}}` 关闭；带 tools 且开 thinking 时必须回传 reasoning_content
 - [x] 2026-12-20 复核：`git status` 工作区干净，`main` 与 `origin/main` 同步，HEAD 为 `d3c7fda`；目录仍无 `hello_llm.py`、`NOTES.md`；`.env` 与 `.venv/` 均被 `.gitignore` 忽略；`.env` 中变量齐全、模型为 `deepseek-flash`；当前 Python 3.15.3，openai 3.73.0、python-dotenv 1.2.4、pytest 9.2.0
+- [x] 2026-12-23 15:35 再次复核：HEAD 为 `e6b217e`，`main` 与 `origin/main` 同步、工作区干净；仍无 `hello_llm.py`、`NOTES.md`、`tools.py`、`demo.db`、`tests/`、`evals/`；当前下一步不变
 
 ## 未完成 / 当前卡点
 
